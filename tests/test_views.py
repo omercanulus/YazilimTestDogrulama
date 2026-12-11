@@ -9,3 +9,29 @@ def test_s1_page_heading(client):
 
     assert response.status_code == 200
     assert "Öğrenci Sorgulama" in response.content.decode("utf-8")
+
+def get_page(client, params=None):
+    """Ana sayfayı GET ile istemek ıcın, 200 dondugunu dogrula ve HTMLı ver."""
+    response = client.get("/", params or {})
+    assert response.status_code == 200
+    return response.content.decode("utf-8")
+
+
+def test_s1_initial_page_has_search_form(client):
+    html = get_page(client)
+
+    assert "<form" in html
+    assert 'method="get"' in html
+    assert 'id="student-no"' in html
+    assert 'name="student_no"' in html
+    assert 'type="text"' in html
+    assert "required" not in html
+    assert 'id="search-button"' in html
+
+
+def test_s1_initial_page_shows_guidance_without_result(client):
+    html = get_page(client)
+
+    assert 'id="search-message"' in html
+    assert "Öğrenci numarası giriniz." in html
+    assert 'id="student-result"' not in html
