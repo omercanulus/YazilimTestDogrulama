@@ -14,6 +14,8 @@ def search(request):
         student = find_student(STUDENTS, student_no)
         if student:
             message = "Öğrenci bulundu."
+        else:
+            message = "Öğrenci bulunamadı."
 
     context = {"student": student, "student_no": student_no or "", "message": message}
     return render(request, "students/search.html", context)
