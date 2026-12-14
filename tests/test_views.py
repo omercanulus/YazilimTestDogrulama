@@ -45,3 +45,12 @@ def test_s2_shows_ada_deniz_card(client):
     assert 'id="student-result"' in html
     assert 'id="result-student-no">20260001<' in html
     assert 'id="result-full-name">Ada Deniz<' in html
+
+
+
+def test_s3_shows_ege_kaya_card(client):
+    html = get_page(client, {"student_no": "20260002"})
+
+    assert 'id="result-student-no">20260002<' in html
+    assert 'id="result-full-name">Ege Kaya<' in html
+    assert "Ada Deniz" not in html
