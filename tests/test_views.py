@@ -54,3 +54,11 @@ def test_s3_shows_ege_kaya_card(client):
     assert 'id="result-student-no">20260002<' in html
     assert 'id="result-full-name">Ege Kaya<' in html
     assert "Ada Deniz" not in html
+
+
+
+def test_s4_unknown_number_shows_not_found_without_card(client):
+    html = get_page(client, {"student_no": "99999999"})
+
+    assert "Öğrenci bulunamadı." in html
+    assert 'id="student-result"' not in html
