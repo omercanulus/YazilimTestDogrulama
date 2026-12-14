@@ -35,3 +35,13 @@ def test_s1_initial_page_shows_guidance_without_result(client):
     assert 'id="search-message"' in html
     assert "Öğrenci numarası giriniz." in html
     assert 'id="student-result"' not in html
+
+
+
+def test_s2_shows_ada_deniz_card(client):
+    html = get_page(client, {"student_no": "20260001"})
+
+    assert "Öğrenci bulundu." in html
+    assert 'id="student-result"' in html
+    assert 'id="result-student-no">20260001<' in html
+    assert 'id="result-full-name">Ada Deniz<' in html
