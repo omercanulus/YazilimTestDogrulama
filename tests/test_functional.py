@@ -90,3 +90,24 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         message = self.browser.find_element(By.ID, "search-message")
         self.assertEqual(message.text, "Öğrenci bulunamadı.")
         self.assertEqual(self.browser.find_elements(By.ID, "student-result"), [])
+
+    def test_s7_consecutive_searches_update_result(self):
+        self.browser.get(self.base_url + "/")
+
+        self.search_for("20260001")
+        self.assertEqual(
+            self.browser.find_element(By.ID, "result-full-name").text, "Ada Deniz"
+        )
+
+        self.search_for("20260002")
+        self.assertEqual(
+            self.browser.find_element(By.ID, "result-full-name").text, "Ege Kaya"
+        )
+        self.assertEqual(
+            self.browser.find_element(By.ID, "result-student-no").text, "20260002"
+        )
+
+        self.search_for("99999999")
+        message = self.browser.find_element(By.ID, "search-message")
+        self.assertEqual(message.text, "Öğrenci bulunamadı.")
+        self.assertEqual(self.browser.find_elements(By.ID, "student-result"), [])
