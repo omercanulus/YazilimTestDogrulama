@@ -23,3 +23,7 @@ def test_s4_unknown_number_returns_none():
 
 def test_s5_partial_number_does_not_match():
     assert find_student(STUDENTS, "2026") is None
+
+
+def test_s6_empty_query_returns_none():
+    assert find_student(STUDENTS, "") is None
