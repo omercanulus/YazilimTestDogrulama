@@ -70,3 +70,17 @@ def test_s6_empty_query_shows_guidance_without_card(client):
     assert "Öğrenci numarası giriniz." in html
     assert "Öğrenci bulunamadı." not in html
     assert 'id="student-result"' not in html
+
+
+def test_e1_surrounding_spaces_are_ignored(client):
+    html = get_page(client, {"student_no": "  20260001  "})
+
+    assert "Öğrenci bulundu." in html
+    assert 'id="result-full-name">Ada Deniz<' in html
+
+
+def test_e1_only_spaces_counts_as_empty_query(client):
+    html = get_page(client, {"student_no": "   "})
+
+    assert "Öğrenci numarası giriniz." in html
+    assert 'id="student-result"' not in html
