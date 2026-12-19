@@ -8,7 +8,7 @@ def search(request):
     """Öğrenci sorgulama sayfasını gösterir ve GET sorgusunu işler."""
     student = None
     message = "Öğrenci numarası giriniz."
-    student_no = request.GET.get("student_no", "")
+    student_no = request.GET.get("student_no", "").strip()
 
     if student_no:
         student = find_student(STUDENTS, student_no)
